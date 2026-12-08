@@ -19,17 +19,19 @@ A visitor asked, in one conversation:
 2. "but I want a code snippet that shows how an mcp server gets a request"
 3. "this is not an example of how an mcp server receives a request from an mcp host"
 
-The first was answered with the right blog post. The second showed the wrong code, the helper that builds the 401
-reply, and the third fell back to "doesn't cover that". The code that answers both, the server's HTTP entry point
-`handleRequest`, was never in the answer model's prompt, for three reasons:
+The first was answered with the right blog post. The second got "The Help doesn't cover that." After a first fix,
+which also searched the sections the last answer had cited, the second showed the wrong code, the helper that builds
+the 401 reply, and the third said the sections given did not include the request handler's code. The code that
+answers both, the server's HTTP entry point (`handleRequest` here), was never in the answer model's prompt, for three
+reasons:
 
 - **The search for a follow-up used only the questions' words.** "this is not an example of how ..." says nothing
   the search can use about what was shown before or what is wanted now.
 - **BM25 ranks prose about code above the code.** BM25 scores a passage by how many of the query's words it contains,
   weighted by how rare each word is, with long passages penalised. A function's words are mostly identifiers
   (`handleRequest`, `readJsonRpc`, `takeCredit`), each one word no question contains, while the documentation and the
-  posts say "request", "server" and "code" in plain sentences. On the Help chatbot the real request handler ranked
-  between 113th and 287th.
+  posts say "request", "server" and "code" in plain sentences. On the Help chatbot, for questions 2 and 3, the request
+  handler in a blog post ranked 98th and 190th, and the demo's own handler 197th and 317th; 8 passages are kept.
 - **The code was not indexed at all**, so no query could have found it.
 
 The corpus here reproduces it. For question 2, `npm run search` ranks the blog section with the 401 snippet 2nd and

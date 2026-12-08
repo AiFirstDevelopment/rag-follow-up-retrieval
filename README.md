@@ -19,7 +19,7 @@ A visitor asked, in one conversation:
 2. "but I want a code snippet that shows how an mcp server gets a request"
 3. "this is not an example of how an mcp server receives a request from an mcp host"
 
-The first was answered with the right blog post. The second got "The Help doesn't cover that." After a first fix,
+The first was answered with the two right blog posts. The second got "The Help doesn't cover that." After a first fix,
 which also searched the sections the last answer had cited, the second showed the wrong code, the helper that builds
 the 401 reply, and the third said the sections given did not include the request handler's code. The code that
 answers both, the server's HTTP entry point (`handleRequest` here), was never in the answer model's prompt, for three

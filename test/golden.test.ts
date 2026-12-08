@@ -11,6 +11,10 @@ test('every case in the golden set names sections and functions that exist', () 
   assert.ok(cases.length >= 8 && cases.length <= 15, `${cases.length} cases`)
   assert.deepEqual(checkGolden(cases, loadCorpus()), [])
   assert.ok(cases.some((c) => c.turns.length === 3), 'the three-turn conversation')
+  // Its third question replies to the 401 code turn 2 really showed, so the run replays that answer.
+  const conversation = cases.find((c) => c.id === 'conversation-mcp-requests')!
+  assert.match(conversation.turns[1].replay?.answer ?? '', /export function unauthorized\(/)
+  assert.deepEqual(checkGolden([{ id: 'x', turns: [{ question: 'q', expect: { answered: true }, replay: { answer: 'a', cited: ['no/such#section'] } }] }], loadCorpus()), ['x: the replayed answer cites no/such#section, which is no section'])
   assert.ok(cases.some((c) => c.turns.some((t) => !t.expect.answered)), 'a question the documents do not answer')
   assert.ok(cases.some((c) => c.turns.length === 1 && c.turns[0].expect.shows_code), 'code asked for with no conversation')
 })

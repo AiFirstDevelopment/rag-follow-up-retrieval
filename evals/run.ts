@@ -55,6 +55,8 @@ for (const c of cases) {
     try {
       const { answer } = await bot.ask(t.question)
       Object.assign(row, { status: 'run', answer: answer.text, cited: answer.cited, dropped: answer.dropped.length, score: scoreTurn(t.expect, answer) })
+      // The later turns follow the conversation as it happened (golden.ts, Replay).
+      if (t.replay) bot.history[bot.history.length - 1] = { question: t.question, ...t.replay }
     } catch (error) {
       Object.assign(row, { status: 'error', error: (error as Error).message })
       broken = true

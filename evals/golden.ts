@@ -13,7 +13,11 @@ export type Expect = {
   shows_code?: string[]
 }
 
-export type GoldenCase = { id: string; note?: string; turns: { question: string; expect: Expect }[] }
+/** The answer a turn had when the conversation really happened. Given, the later turns see it in the history in place of
+ * the answer the run got, so a follow-up is asked after what it was really a reply to. */
+export type Replay = { answer: string; cited: string[] }
+
+export type GoldenCase = { id: string; note?: string; turns: { question: string; expect: Expect; replay?: Replay }[] }
 
 export const GOLDEN_PATH = fileURLToPath(new URL('../../evals/golden.jsonl', import.meta.url))
 
@@ -32,6 +36,7 @@ export function checkGolden(cases: GoldenCase[], sections: Section[]): string[] 
     ids.add(c.id)
     for (const t of c.turns) {
       for (const p of t.expect.must_cite ?? []) if (!sections.some((s) => matches(s.id, p))) problems.push(`${c.id}: no section matches ${p}`)
+      for (const id of t.replay?.cited ?? []) if (!sections.some((s) => s.id === id)) problems.push(`${c.id}: the replayed answer cites ${id}, which is no section`)
       for (const f of t.expect.shows_code ?? []) if (!sections.some((s) => s.name === f)) problems.push(`${c.id}: no function ${f}`)
     }
   }

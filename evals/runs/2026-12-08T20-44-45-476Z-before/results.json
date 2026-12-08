@@ -1,0 +1,355 @@
+{
+  "summary": {
+    "mode": "before",
+    "models": {
+      "rewrite": "claude-haiku-5-5",
+      "answer": "claude-sonnet-5-5"
+    },
+    "cap": 0.5,
+    "spent": 0.07402,
+    "turns": 17,
+    "run": 17,
+    "passed": 13
+  },
+  "rows": [
+    {
+      "case": "conversation-mcp-requests",
+      "turn": 1,
+      "question": "in which a blog can I see an example of how an mcp server gets its requests",
+      "status": "run",
+      "answer": "The example is in the blog post \"One request, end to end: how the Ferrylog MCP server gets its requests\" (blog/2026-05-14-one-request-end-to-end). It follows one request from the moment an MCP host sends it to the moment the tool's answer comes back. [blog/2026-05-14-one-request-end-to-end#intro \"It is the example to read if you want to see how an MCP server gets its requests.\"]",
+      "cited": [
+        "blog/2026-05-14-one-request-end-to-end#intro"
+      ],
+      "dropped": 0,
+      "score": {
+        "answered": true,
+        "answered_ok": true,
+        "must_cite": true,
+        "quotes_verified": true,
+        "shows_code": null,
+        "pass": true
+      },
+      "cost": 0.003684
+    },
+    {
+      "case": "conversation-mcp-requests",
+      "turn": 2,
+      "question": "but I want a code snippet that shows how an mcp server gets a request",
+      "status": "run",
+      "answer": "The documents don't cover that.",
+      "cited": [],
+      "dropped": 0,
+      "score": {
+        "answered": false,
+        "answered_ok": false,
+        "must_cite": false,
+        "quotes_verified": null,
+        "shows_code": false,
+        "pass": false
+      },
+      "cost": 0.003076
+    },
+    {
+      "case": "conversation-mcp-requests",
+      "turn": 3,
+      "question": "this is not an example of how an mcp server receives a request from an mcp host",
+      "status": "run",
+      "answer": "You're right: the snippet in my last answer did not come from the passages, and I shouldn't have given it. The passages include no code for receiving a request. The blog post describes it in prose: [blog/2026-05-14-one-request-end-to-end#where-the-server-receives-it \"Every request enters the server through one function, the HTTP entry point, which the server's runtime calls once per request.\"] That function [blog/2026-05-14-one-request-end-to-end#where-the-server-receives-it \"It checks the token first, then the rate limit, then reads the JSON-RPC message from the body and hands it to the method it names.\"] The post says the code itself is [blog/2026-05-14-one-request-end-to-end#where-the-server-receives-it \"The code is in the `code/` folder; this post describes what it does rather than repeat it.\"] That folder isn't among the passages, so I can't show it.",
+      "cited": [
+        "blog/2026-05-14-one-request-end-to-end#where-the-server-receives-it"
+      ],
+      "dropped": 0,
+      "score": {
+        "answered": true,
+        "answered_ok": true,
+        "must_cite": false,
+        "quotes_verified": true,
+        "shows_code": false,
+        "pass": false
+      },
+      "cost": 0.009892
+    },
+    {
+      "case": "rate-limit",
+      "turn": 1,
+      "question": "How many requests a minute may one token send?",
+      "status": "run",
+      "answer": "Each token may send 60 requests a minute, with bursts of up to 10 requests at once [docs/rate-limits#the-limit \"Each token may send 60 requests a minute, with bursts of up to 10 requests at once.\"].",
+      "cited": [
+        "docs/rate-limits#the-limit"
+      ],
+      "dropped": 0,
+      "score": {
+        "answered": true,
+        "answered_ok": true,
+        "must_cite": true,
+        "quotes_verified": true,
+        "shows_code": null,
+        "pass": true
+      },
+      "cost": 0.0029640000000000014
+    },
+    {
+      "case": "no-token",
+      "turn": 1,
+      "question": "What does the server answer when a request has no token?",
+      "status": "run",
+      "answer": "When a request has no token, the server answers 401 Unauthorized [docs/auth#the-401-response \"When a request has no token, or the token is unknown or expired, the server answers 401 Unauthorized.\"]. The 401 response carries a `WWW-Authenticate` header that names the server's protected resource metadata, so the host can find the authorization server and start the sign-in [docs/auth#the-401-response \"The 401 response carries a `WWW-Authenticate` header that names the server's protected resource metadata, so the host can find the authorization server and start the sign-in.\"]. Its body is a short JSON object with an `error` field [docs/auth#the-401-response \"The body of the 401 response is a short JSON object with an `error` field.\"]. The request goes no further, so it never reaches a tool and does not spend a rate-limit credit [blog/2026-04-02-first-request-401#the-request-without-a-token \"The request never reaches a\"].",
+      "cited": [
+        "docs/auth#the-401-response",
+        "blog/2026-04-02-first-request-401#the-request-without-a-token"
+      ],
+      "dropped": 0,
+      "score": {
+        "answered": true,
+        "answered_ok": true,
+        "must_cite": true,
+        "quotes_verified": true,
+        "shows_code": null,
+        "pass": true
+      },
+      "cost": 0.005246000000000001
+    },
+    {
+      "case": "find-crossing",
+      "turn": 1,
+      "question": "Which tool finds the next sailing from one port to another?",
+      "status": "run",
+      "answer": "The tool is `find_crossing`. It finds the next sailing from one port to another after a given time [docs/tools#find-crossing \"`find_crossing` finds the next sailing from one port to another after a given time.\"].",
+      "cited": [
+        "docs/tools#find-crossing"
+      ],
+      "dropped": 0,
+      "score": {
+        "answered": true,
+        "answered_ok": true,
+        "must_cite": true,
+        "quotes_verified": true,
+        "shows_code": null,
+        "pass": true
+      },
+      "cost": 0.0032060000000000005
+    },
+    {
+      "case": "cyclist-fare",
+      "turn": 1,
+      "question": "Can fare_for give me the fare for a cyclist?",
+      "status": "run",
+      "answer": "Yes. `fare_for` accepts a `passenger` argument that can be `adult`, `child` or `cyclist`, so you can request a cyclist fare [docs/tools#fare-for \"Its arguments are `from`, `to` and `passenger`, which is\"]. You also need to give the `from` and `to` of the crossing, and the fare comes back in dollars including the harbour fee [docs/tools#fare-for \"Fares are in dollars and include the harbour fee.\"].",
+      "cited": [
+        "docs/tools#fare-for"
+      ],
+      "dropped": 0,
+      "score": {
+        "answered": true,
+        "answered_ok": true,
+        "must_cite": true,
+        "quotes_verified": true,
+        "shows_code": null,
+        "pass": true
+      },
+      "cost": 0.0026520000000000016
+    },
+    {
+      "case": "own-tokens",
+      "turn": 1,
+      "question": "If I run my own Ferrylog server, does it issue its own tokens?",
+      "status": "run",
+      "answer": "No. Running your own server requires an authorization server that issues bearer tokens, and the Ferrylog server does not issue tokens itself [docs/deploying#what-you-need \"The server does not issue tokens itself.\"]. When you start it, you give it the URL of that authorization server [docs/deploying#starting-the-server \"Run the server with the path to the timetable and the URL of the authorization server.\"].",
+      "cited": [
+        "docs/deploying#what-you-need",
+        "docs/deploying#starting-the-server"
+      ],
+      "dropped": 0,
+      "score": {
+        "answered": true,
+        "answered_ok": true,
+        "must_cite": true,
+        "quotes_verified": true,
+        "shows_code": null,
+        "pass": true
+      },
+      "cost": 0.0031920000000000004
+    },
+    {
+      "case": "booking",
+      "turn": 1,
+      "question": "Can I book a ferry ticket through the Ferrylog server?",
+      "status": "run",
+      "answer": "No. The server never books a ticket and never stores who asked [docs/overview#what-the-server-does \"The server never books a ticket and never stores who asked.\"]. Its three tools only read the timetable and change nothing [docs/tools#intro \"Each one reads the timetable and changes nothing.\"].",
+      "cited": [
+        "docs/overview#what-the-server-does",
+        "docs/tools#intro"
+      ],
+      "dropped": 0,
+      "score": {
+        "answered": true,
+        "answered_ok": true,
+        "must_cite": true,
+        "quotes_verified": true,
+        "shows_code": null,
+        "pass": true
+      },
+      "cost": 0.0035320000000000004
+    },
+    {
+      "case": "not-covered-parking",
+      "turn": 1,
+      "question": "How much does parking cost at the Wrenhaven terminal?",
+      "status": "run",
+      "answer": "The documents don't cover that.",
+      "cited": [],
+      "dropped": 0,
+      "score": {
+        "answered": false,
+        "answered_ok": true,
+        "must_cite": null,
+        "quotes_verified": null,
+        "shows_code": null,
+        "pass": true
+      },
+      "cost": 0.0009899999999999978
+    },
+    {
+      "case": "not-covered-captain",
+      "turn": 1,
+      "question": "Who is the captain of the vessel Kittiwake?",
+      "status": "run",
+      "answer": "The documents don't cover that.",
+      "cited": [],
+      "dropped": 0,
+      "score": {
+        "answered": false,
+        "answered_ok": true,
+        "must_cite": null,
+        "quotes_verified": null,
+        "shows_code": null,
+        "pass": true
+      },
+      "cost": 0.0013140000000000027
+    },
+    {
+      "case": "code-rate-limiter",
+      "turn": 1,
+      "question": "Show me the code that takes a credit from the rate limit bucket",
+      "status": "run",
+      "answer": "The documents don't cover that.",
+      "cited": [],
+      "dropped": 0,
+      "score": {
+        "answered": false,
+        "answered_ok": false,
+        "must_cite": false,
+        "quotes_verified": null,
+        "shows_code": false,
+        "pass": false
+      },
+      "cost": 0.0024339999999999987
+    },
+    {
+      "case": "code-401",
+      "turn": 1,
+      "question": "Show me the code of the function that builds the 401 response",
+      "status": "run",
+      "answer": "Here is the function the server uses to build the 401 response:\n\n```ts\nexport function unauthorized(resourceMetadataUrl: string): Response {\n  return new Response(JSON.stringify({ error: 'unauthorized' }), {\n    status: 401,\n    headers: {\n      'Content-Type': 'application/json',\n      'WWW-Authenticate': `Bearer resource_metadata=\"${resourceMetadataUrl}\"`,\n    },\n  })\n}\n```\n\n[blog/2026-04-02-first-request-401#what-the-server-sends-back \"export function unauthorized(resourceMetadataUrl: string): Response {\"]\n\nThe response carries a `WWW-Authenticate` header that names the URL of the server's protected resource metadata [blog/2026-04-02-first-request-401#what-the-server-sends-back \"The header names the URL of the server's protected resource metadata, and that document names the authorization server.\"].",
+      "cited": [
+        "blog/2026-04-02-first-request-401#what-the-server-sends-back"
+      ],
+      "dropped": 0,
+      "score": {
+        "answered": true,
+        "answered_ok": true,
+        "must_cite": true,
+        "quotes_verified": true,
+        "shows_code": true,
+        "pass": true
+      },
+      "cost": 0.0058980000000000005
+    },
+    {
+      "case": "follow-up-429",
+      "turn": 1,
+      "question": "How many requests can one token send?",
+      "status": "run",
+      "answer": "Each token may send 60 requests a minute, with bursts of up to 10 requests at once [docs/rate-limits#the-limit \"Each token may send 60 requests a minute, with bursts of up to 10 requests at once.\"]. The limit works as a token bucket that holds 10 request credits and refills at one credit a second [docs/rate-limits#the-limit \"The limit is a token bucket: the bucket holds 10 request credits and refills at one credit a second.\"]. When the bucket is empty, the server answers 429 Too Many Requests [docs/rate-limits#the-429-response \"When a request arrives and the bucket is empty, the server answers 429 Too Many Requests.\"].",
+      "cited": [
+        "docs/rate-limits#the-limit",
+        "docs/rate-limits#the-429-response"
+      ],
+      "dropped": 0,
+      "score": {
+        "answered": true,
+        "answered_ok": true,
+        "must_cite": true,
+        "quotes_verified": true,
+        "shows_code": null,
+        "pass": true
+      },
+      "cost": 0.0044379999999999975
+    },
+    {
+      "case": "follow-up-429",
+      "turn": 2,
+      "question": "and what does the server answer when I go over it?",
+      "status": "run",
+      "answer": "When the bucket is empty, the server answers 429 Too Many Requests [docs/rate-limits#the-429-response \"When a request arrives and the bucket is empty, the server answers 429 Too Many Requests.\"]. The response carries a `Retry-After` header with the number of seconds until the next credit [docs/rate-limits#the-429-response \"The response carries a `Retry-After` header with the number of seconds until the next credit.\"]. The request is not processed [docs/rate-limits#the-429-response \"The request is not processed.\"].",
+      "cited": [
+        "docs/rate-limits#the-429-response"
+      ],
+      "dropped": 0,
+      "score": {
+        "answered": true,
+        "answered_ok": true,
+        "must_cite": true,
+        "quotes_verified": true,
+        "shows_code": null,
+        "pass": true
+      },
+      "cost": 0.004462000000000001
+    },
+    {
+      "case": "follow-up-token-code",
+      "turn": 1,
+      "question": "How does the server check the bearer token?",
+      "status": "run",
+      "answer": "The host sends the token in the `Authorization` header, and the server looks the token up and reads the scopes it was granted [docs/auth#the-bearer-token \"The server looks the token up and reads the scopes it was granted.\"]. A token is valid for one hour [docs/auth#the-bearer-token \"A token is valid for one hour.\"]. The check comes before the rate limit [docs/rate-limits#order-of-the-checks \"The server checks the token before the rate limit.\"]. If the token is missing, unknown or expired, the server answers 401. If it is valid but lacks a needed scope, the server answers 403 with `insufficient_scope` [docs/auth#why-the-server-answers-401-and-not-403 \"The server answers 401 for a missing, unknown or expired token, and 403 with `insufficient_scope` when the token is valid but too narrow.\"].",
+      "cited": [
+        "docs/auth#the-bearer-token",
+        "docs/rate-limits#order-of-the-checks",
+        "docs/auth#why-the-server-answers-401-and-not-403"
+      ],
+      "dropped": 0,
+      "score": {
+        "answered": true,
+        "answered_ok": true,
+        "must_cite": true,
+        "quotes_verified": true,
+        "shows_code": null,
+        "pass": true
+      },
+      "cost": 0.005148
+    },
+    {
+      "case": "follow-up-token-code",
+      "turn": 2,
+      "question": "show me that in the code",
+      "status": "run",
+      "answer": "The passages don't include the token check itself. The blog post says the code lives in the `code/` folder and isn't repeated [blog/2026-05-14-one-request-end-to-end#where-the-server-receives-it \"The code is in the `code/` folder; this post describes what it does rather than repeat it.\"]. The only related code is the function that builds the 401 response [blog/2026-04-02-first-request-401#what-the-server-sends-back \"Here is the code snippet the server uses to build that 401 response:\"]:\n\n```ts\nexport function unauthorized(resourceMetadataUrl: string): Response {\n  return new Response(JSON.stringify({ error: 'unauthorized' }), {\n    status: 401,\n    headers: {\n      'Content-Type': 'application/json',\n      'WWW-Authenticate': `Bearer resource_metadata=\"${resourceMetadataUrl}\"`,\n    },\n  })\n}\n```\n\n[blog/2026-04-02-first-request-401#what-the-server-sends-back \"export function unauthorized(resourceMetadataUrl: string): Response {\"]",
+      "cited": [
+        "blog/2026-05-14-one-request-end-to-end#where-the-server-receives-it",
+        "blog/2026-04-02-first-request-401#what-the-server-sends-back"
+      ],
+      "dropped": 0,
+      "score": {
+        "answered": true,
+        "answered_ok": true,
+        "must_cite": false,
+        "quotes_verified": true,
+        "shows_code": false,
+        "pass": false
+      },
+      "cost": 0.011892
+    }
+  ]
+}

@@ -12,7 +12,7 @@
     "search": "tsc -p . && node out/src/cli/search.js",
     "demo": "tsc -p . && node out/src/cli/demo.js",
     "eval": "tsc -p . && node out/evals/run.js",
-    "test": "tsc -p . && node --test --test-reporter=spec out/test/"
+    "test": "tsc -p . && node --test --test-reporter=spec out/test/*.test.js"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "1.18.0"

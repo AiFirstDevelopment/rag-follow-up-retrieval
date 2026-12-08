@@ -188,6 +188,20 @@ npm run eval -- --mode after
 
 Each run writes `evals/runs/<timestamp>-<mode>/results.json` and `results.md`.
 
+The conversation's second turn carries the answer it really had on the Help chatbot, the 401 helper (`replay` in
+`evals/golden.jsonl`), and the third turn is asked after that answer, whatever the run's second turn answered: the
+third question only makes sense as a reply to the wrong code.
+
+The committed runs, with claude-haiku-5-5 and claude-sonnet-5-5:
+
+| Run | Turns passed | Spent |
+| --- | --- | --- |
+| [before](evals/runs/2026-12-08T20-44-45-476Z-before/results.md) | 13 of 17 | $0.07 |
+| [after](evals/runs/2026-12-08T20-45-24-639Z-after/results.md) | 17 of 17 | $0.09 |
+
+Before the fix, the conversation's second and third turns fail, and so do a question for the rate limiter's code and
+a follow-up asking for the token check's code.
+
 ## Files
 
 | Path | What it is |
